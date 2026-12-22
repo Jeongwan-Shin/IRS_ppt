@@ -1686,7 +1686,7 @@ body:not(.editing) .reward-detail-slide :is(.rd-select-hint,.rd-source){display:
 .vla-goals .vla-goal{display:flex;flex-direction:column}
 .vla-goals .vla-goal>h2{order:-1;margin:0 0 .8cqw;font-size:1.8cqw}
 .vla-goals .vla-goal>p{display:none}
-.vla-goals{margin-top:2.2cqw}.vla-goals .vla-goal-svg{height:22cqw}
+.vla-slide .vla-goals{margin-top:7.5cqw}.vla-goals .vla-goal-svg{height:22cqw}
 .etri-vid-wrap{display:flex;justify-content:center;align-items:center;margin-top:1.4cqw;height:38cqw}
 .etri-vid{display:block;max-width:100%;max-height:100%;height:100%;width:auto;border-radius:6px;background:#000;box-shadow:0 .4cqw 1.4cqw rgba(12,30,50,.18)}
 .pdf-mode .slide,.pdf-mode .slide *{transition:none!important}
