@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#064b91">
+  <meta name="description" content="ETRI seminar, Intelligent Radio Sensing Lab (DGIST).">
+  <title>ETRI 세미나 (IRS Lab)</title>
+  <link rel="icon" href="assets/dgist.png">
+  <link rel="stylesheet" href="styles.css?v=552">
+  <link rel="stylesheet" href="nurec-five.css?v=552">
+  <link rel="stylesheet" href="isaac-raphy-bridge.css?v=552">
+  <link rel="stylesheet" href="cosmos-media-only.css?v=552">
+  <link rel="stylesheet" href="cosmos-three-figures.css?v=552">
+  <link rel="stylesheet" href="raphy-research-pipeline.css?v=552">
+  <link rel="stylesheet" href="personal-experiments.css?v=552">
+  <link rel="stylesheet" href="solar-day.css?v=552">
+  <link rel="stylesheet" href="solar-workflows.css?v=552">
+  <link rel="stylesheet" href="pytorch-day.css?v=552">
+  <link rel="stylesheet" href="vla-inference-motion.css?v=552">
+  <link rel="stylesheet" href="rlwrld-speedup.css?v=552">
+  <link rel="stylesheet" href="host-planner.css?v=552">
+  <link rel="stylesheet" href="rlwrld-bottlenecks.css?v=552">
+</head>
+<body>
+  <div class="shell">
+    <header class="app-header"><a class="presentation-name" href="#/1">ETRI 세미나 (IRS Lab)</a><span class="header-separator"></span><span class="header-context">최재호 · 신정완</span><button id="edit-button" class="quiet-button text-button edit-toggle" aria-pressed="false" title="Edit mode (E)">Edit</button><button class="quiet-button help-button" id="help-button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button></header>
+    <main id="deck" class="deck" aria-label="During PostDoc slides">
+      <div class="slides" id="slides"></div>
+    </main>
+    <footer class="controls" aria-label="Presentation tools">
+      <div class="control-left"><button id="overview-button" class="quiet-button text-button" title="Contents (O)">Contents</button></div>
+      <div class="navigation"><button id="rewind" class="quiet-button nav-button" aria-label="Back to the start of this slide" title="Jump to the start of this slide">«</button><button id="prev" class="quiet-button nav-button" aria-label="Previous slide" title="Previous slide (←)">‹</button><span id="counter" class="counter" aria-live="polite" aria-atomic="true">01 / 06</span><button id="next" class="quiet-button nav-button" aria-label="Next slide" title="Next slide (→)">›</button><button id="finish" class="quiet-button nav-button" aria-label="Show the whole slide" title="Jump to the end of this slide">»</button></div>
+      <div class="control-right"><button id="fullscreen-button" class="quiet-button text-button" title="Fullscreen (F)"><span aria-hidden="true">⛶</span><span class="desktop-label">Fullscreen</span></button></div>
+      <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
+    </footer>
+  </div>
+  <dialog id="overview" aria-labelledby="overview-heading"><div class="dialog-top"><div><p class="dialog-eyebrow">DURING POSTDOC</p><h2 id="overview-heading">Slide contents</h2></div><button class="quiet-button close-button" data-close="overview" aria-label="Close contents">×</button></div><div id="overview-list" class="overview-list"></div></dialog>
+  <dialog id="help" aria-labelledby="help-heading"><div class="dialog-top"><h2 id="help-heading">Presentation tools</h2><button class="quiet-button close-button" data-close="help" aria-label="Close help">×</button></div><dl class="shortcut-list"><div><dt>Next slide</dt><dd><kbd>→</kbd> <kbd>Space</kbd></dd></div><div><dt>Previous slide</dt><dd><kbd>←</kbd></dd></div><div><dt>First / last slide</dt><dd><kbd>Home</kbd> <kbd>End</kbd></dd></div><div><dt>Contents</dt><dd><kbd>O</kbd></dd></div><div><dt>Fullscreen</dt><dd><kbd>F</kbd></dd></div><div><dt>Print all slides</dt><dd><kbd>P</kbd></dd></div><div><dt>Close help</dt><dd><kbd>Esc</kbd></dd></div></dl><p class="help-note">On your phone, swipe left or right to change slides.</p><button id="print-button" class="action-button">Print all slides</button></dialog>
+  <aside id="editor" class="editor-panel" aria-label="Slide editor" hidden>
+    <div class="editor-heading"><div><p class="dialog-eyebrow">DURING POSTDOC</p><h2>Slide editor</h2></div><button id="done-editing" class="action-button">Done editing</button></div>
+    <p class="editor-intro">Click text on the slide to edit it, or use the fields below.</p>
+    <p id="save-status" class="save-status" role="status">Changes save automatically in this browser</p>
+    <div class="editor-toolbar"><button id="add-slide" class="editor-button">Add slide</button><button id="duplicate-slide" class="editor-button">Duplicate</button><button id="undo" class="editor-button" title="Undo">Undo</button></div>
+    <label class="editor-label" for="edit-slide">Current slide</label><select id="edit-slide" class="editor-input"></select>
+    <div class="slide-order"><button id="move-earlier" class="editor-button">Move earlier</button><button id="move-later" class="editor-button">Move later</button></div>
+    <div id="editor-fields"></div>
+    <div id="image-controls"><label class="editor-label" for="image-upload">Image</label><button id="choose-image" class="editor-button">Choose image</button><input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden><p class="field-hint">PNG, JPG, WebP · Up to 1.5 MB</p><button id="remove-image" class="editor-button" hidden>Remove image</button></div>
+    <div class="editor-backup"><h3>Save and backup</h3><p>Changes are saved in this browser. Export a backup to continue on another device.</p><div class="backup-actions"><button id="export-deck" class="editor-button">Export backup</button><button id="import-deck" class="editor-button">Import backup</button></div><input id="backup-upload" type="file" accept="application/json,.json" hidden></div>
+    <button id="delete-slide" class="editor-button danger-button">Delete this slide</button>
+  </aside>
+  <dialog id="confirm-edit" aria-labelledby="confirm-heading"><div class="dialog-top"><h2 id="confirm-heading">Confirm changes</h2><button class="quiet-button close-button" data-close="confirm-edit" aria-label="Close confirmation">×</button></div><p id="confirm-message" class="confirm-message"></p><div class="confirm-actions"><button id="confirm-cancel" class="editor-button">Cancel</button><button id="confirm-accept" class="action-button">Continue</button></div></dialog>
+  <dialog id="original-figure" class="figure-dialog" aria-labelledby="figure-heading"><div class="dialog-top"><div><p class="dialog-eyebrow">MMLIP</p><h2 id="figure-heading">Original Figure 1</h2></div><button class="quiet-button close-button" data-close="original-figure" aria-label="Close figure">×</button></div><div class="figure-scroll"><img src="assets/mmlip-figure1.png" alt="Figure 1 compares vision-based alignment, projector-based alignment, and mmLIP"></div><p class="figure-caption">The vector slides rebuild panels (a–b) and panel (c), preserving the two-stage mmLIP training flow.</p></dialog>
+  <dialog id="original-figure2" class="figure-dialog" aria-labelledby="figure2-heading"><div class="dialog-top"><div><p class="dialog-eyebrow">MMLIP · METHOD</p><h2 id="figure2-heading">Original Figure 2</h2></div><button class="quiet-button close-button" data-close="original-figure2" aria-label="Close figure 2">×</button></div><div class="figure-scroll"><img src="assets/mmlip-figure2.png" alt="mmLIP Figure 2: radar point encoder, similarity-based confidence, and curriculum-weighted loss"></div><p class="figure-caption">Source: <a href="https://openreview.net/pdf?id=yh7GIsTnFh" target="_blank" rel="noopener noreferrer">mmLIP, Sections 4.1–4.2 (pp. 4–5) and Appendix A (pp. 15–16)</a>. Vector diagrams use schematic similarities and weights to explain the method.</p></dialog>
+  <div id="editor-toast" class="editor-toast" role="status" hidden></div>
+  <div id="announcement" role="status" class="sr-only"></div>
+  <script src="slides.js?v=552"></script><script src="alignment.js?v=552"></script><script src="mmlip-stages.js?v=552"></script><script src="figure2.js?v=552"></script><script src="front-lunge-data.js?v=552"></script><script src="front-lunge.js?v=552"></script><script src="multitask.js?v=552"></script><script src="table1.js?v=552"></script><script src="table2-data.js?v=552"></script><script src="table2.js?v=552"></script><script src="raphy-data.js?v=552"></script><script src="raphy.js?v=552"></script><script src="qualitative-videos.js?v=552"></script>
+<script src="radar-encoder.js?v=552"></script><script src="source-reveals.js?v=552"></script><script src="vision-inference.js?v=552"></script><script src="physical-evidence.js?v=552"></script><script src="radar-requirements.js?v=552"></script><script src="architecture-source.js?v=552"></script><script src="token-space.js?v=552"></script><script src="data-generation.js?v=552"></script><script src="data-pipeline.js?v=552"></script><script src="training-overview.js?v=552"></script><script src="reward-details.js?v=552"></script><script src="vla.js?v=552"></script><script src="lekiwi-observations.js?v=552"></script><script src="astra-delivery.js?v=552"></script><script src="lekiwi-drama.js?v=552"></script><script src="mmlip-attention.js?v=552"></script><script src="raphy-lrr-video.js?v=552"></script><script src="mmlip-overcome.js?v=552"></script><script src="pptx-slides.js?v=552"></script>
+  <script src="scene-to-action.js?v=552"></script><script src="graph-reasoning.js?v=552"></script><script src="radar-graph.js?v=552"></script>
+  <script src="sensor-mask-motion.js?v=552"></script>
+  <script src="radar-vla-proposal.js?v=552"></script>
+  <script src="agent-learning.js?v=552"></script>
+  <script src="next-steps-clip.js?v=552"></script>
+  <script src="next-steps.js?v=552"></script>
+  <script src="cross-domain-discovery.js?v=552"></script>
+  <script src="nvidia-real-sim-real.js?v=552"></script>
+  <script src="real-sim-story.js?v=552"></script>
+  <script src="nurec-five.js?v=552"></script>
+  <script src="isaac-raphy-bridge.js?v=552"></script>
+  <script src="cosmos-media-only.js?v=552"></script>
+  <script src="cosmos-three-figures.js?v=552"></script>
+  <script src="raphy-research-pipeline.js?v=552"></script>
+  <script src="personal-experiments.js?v=552"></script>
+  <script src="solar-day.js?v=552"></script>
+  <script src="solar-workflows.js?v=552"></script>
+  <script src="pytorch-day.js?v=552"></script>
+  <script src="vla-inference-motion.js?v=552"></script>
+  <script src="rlwrld-speedup.js?v=552"></script>
+  <script src="rlwrld-bottlenecks.js?v=552"></script>
+  <script src="host-planner.js?v=552"></script>
+  <script src="cue-popovers.js?v=552"></script>
+  <script src="static-raphy.js?v=552"></script>
+  <script src="app.js?v=552"></script>
+</body>
+</html>
