@@ -1181,7 +1181,7 @@ body:not(.editing) .reward-detail-slide :is(.rd-select-hint,.rd-source){display:
  body:not(.editing) .reward-detail-slide .rd-simplified.rd-layout{grid-template-columns:1.18fr .92fr;align-items:stretch}
  body:not(.editing) .reward-detail-slide .rd-flow{border:1px solid #cbdce9;border-radius:6px;background:#fff;padding:1cqw 1.2cqw;display:flex;flex-direction:column;justify-content:center;height:43cqw;box-sizing:border-box}
 }
-.rd-simplified .rd-sample-card p{font-size:.84cqw;line-height:1.36;grid-template-columns:4.9cqw 1fr}.rd-simplified .rd-sample-card .rd-sample-ans{font-size:.8cqw}.rd-simplified .rd-sample-head em{font-size:.8cqw;margin-left:.4cqw}.rd-simplified .rd-sample-card{padding:.4cqw .7cqw}.rd-simplified .rd-sample-grid{gap:.45cqw}
+.rd-simplified .rd-sample-card p{font-size:.84cqw;line-height:1.36;grid-template-columns:5.7cqw 1fr}.rd-simplified .rd-sample-card .rd-sample-ans{font-size:.8cqw}.rd-simplified .rd-sample-head em{font-size:.8cqw;margin-left:.4cqw}.rd-simplified .rd-sample-card{padding:.4cqw .7cqw}.rd-simplified .rd-sample-grid{gap:.45cqw}
 /* Page 24: keep breathing room below the title and at the bottom. */
 @media (min-width:701px){
  body:not(.editing) .reward-detail-slide .rd-simplified.rd-layout{margin-top:1.8cqw}
@@ -1691,6 +1691,8 @@ body:not(.editing) .reward-detail-slide :is(.rd-select-hint,.rd-source){display:
 .etri-vid{display:block;max-width:100%;max-height:100%;height:100%;width:auto;border-radius:6px;background:#000;box-shadow:0 .4cqw 1.4cqw rgba(12,30,50,.18)}
 .pdf-mode .slide,.pdf-mode .slide *{transition:none!important}
 .pdf-mode .slide *,.pdf-mode .slide *::before,.pdf-mode .slide *::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+/* macOS Preview draws this soft shadow as a solid grey box in the exported PDF. */
+.pdf-mode .lk-slide .lk-ph img{box-shadow:none}
 .intro-copy{word-break:keep-all}
 .intro-balanced .intro-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:4.5cqw;max-height:none;overflow:visible}
 .intro-balanced .intro-row{display:flex;flex-direction:column;gap:1.4cqw;padding:2.2cqw 2.2cqw 2.6cqw;border:1px solid var(--line);border-radius:1.2cqw;background:#f5f8fc}
