@@ -85,8 +85,8 @@
  }
  // Tables 2 and 3 as horizontal bars, in table order; the best value of the column is bold, as in the paper.
  function rowPanel(x0,w,rows,get,title,pitch=28.5,bar=21){
-  const lx=x0+122,bw=w-180,max=Math.max(...rows.map(get)),best=Math.min(...rows.map(get)),k=rows.findIndex(r=>r.ours);
-  return tx(x0,34,title,17,`font-weight="700" fill="${blue}"`)+rows.map((r,i)=>{const y=52+i*pitch+(r.ours?12:0),ty=y+bar/2+5,v=get(r),b=v===best&&best<max,len=Math.max(1.5,max?v/max*bw:0);return `${tx(lx-10,ty,esc(r.label||r.name),14,`text-anchor="end" font-weight="${r.ours?700:400}"`)}<rect x="${lx}" y="${y}" width="${len}" height="${bar}" rx="3" fill="${r.color}"/>${tx(lx+len+7,ty,v.toFixed(3),14,`font-weight="${b?800:400}"`)}`;}).join('')+`<path d="M${x0} ${52+k*pitch+(12-pitch+bar)/2}H${x0+w}" stroke="#b9c6d2" stroke-dasharray="4 4"/>`;
+  const lx=x0+122,bw=w-180,max=Math.max(...rows.map(get)),best=Math.min(...rows.map(get)),k=rows.findIndex(r=>r.ours),gap=20,ly=52+k*pitch+(gap-pitch+bar)/2;
+  return tx(x0,34,title,17,`font-weight="700" fill="${blue}"`)+rows.map((r,i)=>{const y=52+i*pitch+(r.ours?gap:0),ty=y+bar/2+5,v=get(r),b=v===best&&best<max,len=Math.max(1.5,max?v/max*bw:0);return `${tx(lx-10,ty,esc(r.label||r.name),14,`text-anchor="end" font-weight="${r.ours?700:400}"`)}<rect x="${lx}" y="${y}" width="${len}" height="${bar}" rx="3" fill="${r.color}"/>${tx(lx+len+7,ty,v.toFixed(3),14,`font-weight="${b?800:400}"`)}`;}).join('')+`<path d="M${x0} ${ly}H${x0+w}" stroke="#b9c6d2" stroke-dasharray="4 4"/><rect x="${x0+w/2-68}" y="${ly-9}" width="136" height="18" fill="#fff"/>${center(x0+w/2,ly+5.5,'RaPhy-AD (Ours)',15.5,`font-weight="700" fill="${blue}"`)}`;
  }
  function rowPair(id,rows,m,label,pitch,bar){
   const H=['1초','2초','3초','평균'][m.horizon],hz=m.horizon;
