@@ -24,7 +24,7 @@
  /* ---------- Left: pipeline base map ---------- */
  function pipeline(id){
   const mods=[['camera','카메라'],['radar','레이더'],['ego','자차 상태'],['meta','메타데이터']];
-  const scen=['차로 변경','보행자/자전거','교차로','끼어들기','교통 혼잡','주차','안개 / 눈','야간'];
+  const scen=['차로 변경','보행자/자전거','교차로','끼어들기','교통 혼잡','양쪽 주차 차량','안개 / 눈','야간'];
   const tasks=['객체 탐지','주변 객체 궤적','자차 궤적','장면 설명','Physical CoT','질의응답 (QA)'];
   return `<g class="re-stage" data-re-stage="1">${box(0,0,400,96,'#f6f9fc','#c9d6e2',12)}${tc(200,22,'NVIDIA PhysicalAI-AV',14,C.ink,'font-weight="700"')}${tc(200,48,'주행 클립 160,761개',22,C.blueD,'font-weight="700"')}${mods.map(([g,l],i)=>glyph[g](58+i*95,66)+tc(58+i*95,90,l,11.5,C.ink)).join('')}</g>
    ${arr(200,98,200,110,id)}
@@ -72,7 +72,7 @@
    case 'intersection':body=vroad(58,102)+`<rect x="0" y="28" width="${Wt}" height="40" fill="#c3ced8"/><path d="M0 48H58M102 48H${Wt}" stroke="#fff" stroke-width="2" stroke-dasharray="8 7"/>`+car(30,58,oth,90)+car(91,84,ego)+arrow('M91 70Q91 40 132 38',ego);break;
    case 'cutin':body=vroad(36,124)+dash(80)+car(58,76,ego)+car(102,46,key,-28)+arrow('M96 34Q84 18 62 14',key);break;
    case 'dense':body=vroad(20,140)+dash(60)+dash(100)+[[40,16],[40,58],[80,30],[120,12],[120,52],[40,98],[120,92]].map(([a,b])=>car(a,b,oth)).join('')+car(80,74,ego);break;
-   case 'parking':bg='#dfe6ec';body=`<rect x="0" y="0" width="${Wt}" height="50" fill="#cbd5de"/>`+[20,48,76,104,132,160].map(xx=>`<path d="M${xx-6} 4V48" stroke="#fff" stroke-width="2"/>`).join('')+car(28,26,oth)+car(56,26,oth)+car(112,26,oth)+car(140,26,oth)+`<rect x="70" y="6" width="28" height="42" fill="none" stroke="${ego}" stroke-width="1.6" stroke-dasharray="4 3"/>`+car(84,78,ego)+arrow('M84 64V40',ego);break;
+   case 'parking':body=vroad(34,126)+[46,114].map((px,k)=>[6,34,62,90].map((py,n)=>car(px,py,(n+k)%3?oth:'#a9b5c1')).join('')).join('')+`<path d="M57 0V${Ht}M103 0V${Ht}" stroke="#fff" stroke-width="1.6"/>`+car(80,76,ego)+arrow('M80 60V20',ego);break;
    case 'fog':bg='#d8dee4';body=vroad(36,124,'#b5c0ca')+dash(80,'#fff',.6)+car(58,20,oth,0,.35)+car(58,76,ego)+`<rect x="0" y="0" width="${Wt}" height="56" fill="#f4f6f8" fill-opacity=".72"/>`+[[14,12],[30,40],[50,8],[72,30],[96,14],[110,44],[132,22],[148,50],[20,70],[140,80],[122,66],[8,88]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.3" fill="#fff" stroke="#c7d1da" stroke-width=".6"/>`).join('');break;
    case 'night':bg='#1c2b3b';body=vroad(36,124,'#33465a')+dash(80,'#9fb2c4',.5)+`<path d="M52 64L36 8H74L64 64Z" fill="#ffe58a" fill-opacity=".38"/>`+car(58,18,'#5d6f82')+`<rect x="51" y="27" width="4" height="3" fill="#ff5a5a"/><rect x="61" y="27" width="4" height="3" fill="#ff5a5a"/>`+car(58,76,ego)+`<circle cx="140" cy="18" r="9" fill="#ffe58a"/><circle cx="145" cy="14" r="8" fill="${bg}"/>`;break;
   }
@@ -82,7 +82,7 @@
  // Step 2: long-tail scenario selection.
  function longTailView(id){
   const steps=[['VLM','장면 설명','vlm'],['사람','시드 클립 1,000개','person'],['RAG','시나리오 확장','search']];
-  const scen=[['차로 변경','lane'],['보행자 / 자전거','pedestrian'],['교차로','intersection'],['끼어들기','cutin'],['교통 혼잡','dense'],['주차','parking'],['안개 / 눈','fog'],['야간','night']];
+  const scen=[['차로 변경','lane'],['보행자 / 자전거','pedestrian'],['교차로','intersection'],['끼어들기','cutin'],['교통 혼잡','dense'],['양쪽 주차 차량','parking'],['안개 / 눈','fog'],['야간','night']];
   return panel(3,`${head('Step ①','롱테일 시나리오 선별')}
    ${steps.map(([a,b,ic],i)=>`<g class="re-drop" ${d(.15+i*.35)}>${box(i*258,54,234,124,'#fff','#c9d6e2',12,1.4)}${V.icon(id,ic,i*258+97,66,40,36)}${tc(i*258+117,134,a,21,C.ink,'font-weight="700"')}${tc(i*258+117,160,b,15,C.muted)}</g>`).join('')}
    ${[0,1].map(i=>`<g class="re-a" ${d(.4+i*.35)}>${arr(236+i*258,116,254+i*258,116,id)}</g>`).join('')}
