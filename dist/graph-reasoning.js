@@ -86,7 +86,7 @@
 
  /* ---------- Right bottom-right: JSON per stage ---------- */
  const J=[
-  ['Stage 1 — Initial Graph','The cube is not visible, so every cup is equally likely.',`{
+  ['1단계 — 초기 그래프','큐브가 보이지 않아 모든 컵의 가능성이 같음.',`{
   "goal": ["locate", "cube_1"],
   "observation": {"video": "cube_not_visible"},
   "belief_edges": [
@@ -96,7 +96,7 @@
   ],
   "next_action": {"type": "move_aside", "target": "cup_1"}
 }`],
-  ['Stage 2 — Move Cup 1 Aside','Cup 1 goes to the black zone: no cube underneath.',`{
+  ['2단계 — 컵 1 치우기','컵 1을 검은 영역으로 옮김: 아래에 큐브 없음.',`{
   "action_done": {"type": "move_aside", "object": "cup_1",
                   "target": "black_zone"},
   "observation": {"under": "cup_1", "cube_detected": false},
@@ -106,7 +106,7 @@
   },
   "next_action": {"type": "move_aside", "target": "cup_2"}
 }`],
-  ['Stage 3 — Move Cup 2 Aside','Cup 2 goes to the black zone: no cube underneath.',`{
+  ['3단계 — 컵 2 치우기','컵 2를 검은 영역으로 옮김: 아래에 큐브 없음.',`{
   "action_done": {"type": "move_aside", "object": "cup_2",
                   "target": "black_zone"},
   "observation": {"under": "cup_2", "cube_detected": false},
@@ -116,7 +116,7 @@
   },
   "next_action": {"type": "move_aside", "target": "cup_3"}
 }`],
-  ['Stage 4 — Move Cup 3 Aside','The cube was under Cup 3.',`{
+  ['4단계 — 컵 3 치우기','큐브는 컵 3 아래에 있었음.',`{
   "action_done": {"type": "move_aside", "object": "cup_3",
                   "target": "black_zone"},
   "observation": {"under": "cup_3", "cube_detected": true},
@@ -127,7 +127,7 @@
   },
   "next_action": {"type": "report", "target": "cube_1"}
 }`],
-  ['Stage 5 — Final Graph','Vision alone needed three inspections to find the cube.',`{
+  ['5단계 — 최종 그래프','비전만으로는 큐브를 찾는 데 세 번 확인해야 했음.',`{
   "final_graph": {
     "nodes": ["cube_1", "cup_3", "table"],
     "edges": [["cube_1", "was_under", "cup_3"],

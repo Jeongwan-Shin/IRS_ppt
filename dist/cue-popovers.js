@@ -160,20 +160,20 @@
         <p class="cp-take sg-final">The gradient flows to the encoder weights W through ℓ<sub>i</sub>; the weight w<sub>i</sub> is treated as a constant and is not updated.</p>`;}
     },
     'polar-sincos':{
-      title:'Why add sin θ and cos θ when x and y are already there?',
+      title:'x, y가 이미 있는데 왜 sin θ, cos θ를 추가할까?',
       html(){
-        return `<p class="cp-lead">They add no new information, but they hand the encoder the direction separately from the distance: a physically meaningful feature, i.e. a physical inductive bias.</p>
+        return `<p class="cp-lead">새로운 정보가 늘어나는 것은 아니지만, 방향을 거리와 분리해서 인코더에 전달함. 물리적으로 의미 있는 특징, 즉 물리적 귀납 편향(inductive bias)임.</p>
         <div class="sg-cols pf-cols"><div>
-          <table class="sg-tab pf-tab"><tr><th>Feature</th><th>What it represents</th></tr><tr><td><i>x</i>, <i>y</i></td><td>Absolute position</td></tr><tr><td><i>r</i></td><td>Distance from the sensor</td></tr><tr><td>sin θ, cos θ</td><td>Direction, independent of distance</td></tr></table>
-          <h4>Example: two points in the same 30° direction</h4>
-          <table class="sg-tab pf-tab"><tr><th>Feature</th><th>Point A</th><th>Point B</th></tr><tr><td>Range</td><td>10 m</td><td>20 m</td></tr><tr><td><i>x</i></td><td>8.66</td><td>17.32</td></tr><tr><td><i>y</i></td><td>5.0</td><td>10.0</td></tr><tr class="pf-same"><td>sin θ</td><td>0.5</td><td>0.5</td></tr><tr class="pf-same"><td>cos θ</td><td>0.866</td><td>0.866</td></tr></table>
-          <p>Position and distance differ, but the direction features are identical.</p>
+          <table class="sg-tab pf-tab"><tr><th>특징</th><th>나타내는 것</th></tr><tr><td><i>x</i>, <i>y</i></td><td>절대 위치</td></tr><tr><td><i>r</i></td><td>센서로부터의 거리</td></tr><tr><td>sin θ, cos θ</td><td>거리와 무관한 방향</td></tr></table>
+          <h4>예: 같은 30° 방향에 있는 두 포인트</h4>
+          <table class="sg-tab pf-tab"><tr><th>특징</th><th>포인트 A</th><th>포인트 B</th></tr><tr><td>거리</td><td>10 m</td><td>20 m</td></tr><tr><td><i>x</i></td><td>8.66</td><td>17.32</td></tr><tr><td><i>y</i></td><td>5.0</td><td>10.0</td></tr><tr class="pf-same"><td>sin θ</td><td>0.5</td><td>0.5</td></tr><tr class="pf-same"><td>cos θ</td><td>0.866</td><td>0.866</td></tr></table>
+          <p>위치와 거리는 다르지만 방향 특징은 같음.</p>
         </div><div class="pf-calc">
-          <h4>Try it: enter a point</h4>
+          <h4>직접 해보기: 포인트 입력</h4>
           <div class="pf-inputs"><label><i>x</i> <input type="number" step="0.5" value="8.66" data-pf="x"></label><label><i>y</i> <input type="number" step="0.5" value="5" data-pf="y"></label></div>
-          <svg class="pf-svg" viewBox="-130 -130 260 150" aria-label="Point position, range and angle"><path d="M-120 0H120M0 0V-125" stroke="#c9d3dd" stroke-width="1.5"/><path d="M0 0L-88 -88M0 0L88 -88" stroke="#e3e9ef" stroke-width="1" stroke-dasharray="4 4"/><path data-pf="arc" fill="none" stroke="#de8a2a" stroke-width="2.2"/><line data-pf="ray" x1="0" y1="0" stroke="#418cb6" stroke-width="2.4"/><circle data-pf="pt" r="6" fill="#418cb6"/><text data-pf="th" font-size="12" font-weight="700" fill="#c97a1a"></text><rect x="-7" y="-4" width="14" height="8" rx="2" fill="#546b7a"/><text x="0" y="16" text-anchor="middle" font-size="10" fill="#6d8497">radar</text></svg>
+          <svg class="pf-svg" viewBox="-130 -130 260 150" aria-label="Point position, range and angle"><path d="M-120 0H120M0 0V-125" stroke="#c9d3dd" stroke-width="1.5"/><path d="M0 0L-88 -88M0 0L88 -88" stroke="#e3e9ef" stroke-width="1" stroke-dasharray="4 4"/><path data-pf="arc" fill="none" stroke="#de8a2a" stroke-width="2.2"/><line data-pf="ray" x1="0" y1="0" stroke="#418cb6" stroke-width="2.4"/><circle data-pf="pt" r="6" fill="#418cb6"/><text data-pf="th" font-size="12" font-weight="700" fill="#c97a1a"></text><rect x="-7" y="-4" width="14" height="8" rx="2" fill="#546b7a"/><text x="0" y="16" text-anchor="middle" font-size="10" fill="#6d8497">레이더</text></svg>
           <div class="pf-out"><div><span>r</span><b data-pf="r">10.00</b></div><div><span>θ</span><b data-pf="deg">30.0°</b></div><div class="pf-o"><span>sin θ = y / r</span><b data-pf="sin">0.500</b></div><div class="pf-o"><span>cos θ = x / r</span><b data-pf="cos">0.866</b></div></div>
-          <p class="pf-hint">Double x and y: r doubles, sin θ and cos θ stay the same.</p>
+          <p class="pf-hint">x와 y를 두 배로 하면 r은 두 배가 되지만 sin θ와 cos θ는 그대로임.</p>
         </div></div>`;}
     },
     'sparse-structural-reasoning':{
