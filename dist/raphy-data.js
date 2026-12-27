@@ -5,9 +5,9 @@ window.RAPHY_DATA={
   {name:'Alpamayo 1.5',lines:['Alpamayo','1.5'],sensor:'4 cameras',color:'#9baab7',l2:[.091,.303,.653,.349],collision:[0,.010,.130,.046],reason:0},
   {name:'DriveWAM',lines:['DriveWAM'],sensor:'1 camera',color:'#9baab7',l2:[.119,.305,.602,.342],collision:[0,.058,.207,.088],reason:0},
   {name:'SimWAM',lines:['SimWAM'],sensor:'1 camera',color:'#9baab7',l2:[.155,.295,.556,.335],collision:[0,0,.104,.035],reason:0},
-  {name:'RaPhy · SFT without rationale',lines:['SFT','No rationale'],sensor:'1 camera + radar',color:'#a8bed1',l2:[.093,.263,.544,.300],collision:[0,.039,.181,.073],reason:1},
-  {name:'RaPhy · SFT with rationale',lines:['SFT','With rationale'],sensor:'1 camera + radar',color:'#79a478',l2:[.103,.238,.466,.269],collision:[0,.019,.130,.050],reason:1},
-  {name:'RaPhy · SFT + GRPO',lines:['SFT + GRPO','Ours'],sensor:'1 camera + radar',color:'#19518b',l2:[.072,.126,.236,.144],collision:[0,0,.042,.014],reason:2}
+  {name:'RaPhy · SFT without rationale',label:'SFT (w/o Rat.)',ours:true,lines:['SFT','No rationale'],sensor:'1 camera + radar',color:'#a8bed1',l2:[.093,.263,.544,.300],collision:[0,.039,.181,.073],reason:1},
+  {name:'RaPhy · SFT with rationale',label:'SFT (w/ Rat.)',ours:true,lines:['SFT','With rationale'],sensor:'1 camera + radar',color:'#79a478',l2:[.103,.238,.466,.269],collision:[0,.019,.130,.050],reason:1},
+  {name:'RaPhy · SFT + GRPO',label:'SFT + GRPO',ours:true,lines:['SFT + GRPO','Ours'],sensor:'1 camera + radar',color:'#19518b',l2:[.072,.126,.236,.144],collision:[0,0,.042,.014],reason:2}
  ],
  zero:[
   {name:'ST-P3',color:'#9baab7',l2:[1.330,2.110,2.900,2.110],collision:[.230,.620,1.270,.710]},
