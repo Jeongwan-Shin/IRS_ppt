@@ -23,53 +23,34 @@
 
  /* ---------- Left: pipeline base map ---------- */
  function pipeline(id){
-  const mods=[['camera','Camera'],['radar','Radar'],['ego','Ego State'],['meta','Metadata']];
-  const scen=['Lane change','Ped. / Cyclist','Intersection','Cut-in','Dense traffic','Parking','Fog / Snow','Night'];
-  const tasks=['Object Detection','Agent Trajectory','Ego Trajectory','Scene Description','Physical CoT','Question Answering'];
-  return `<g class="re-stage" data-re-stage="1">${box(0,0,400,96,'#f6f9fc','#c9d6e2',12)}${tc(200,22,'NVIDIA PhysicalAI-AV',14,C.ink,'font-weight="700"')}${tc(200,48,'160,761 Driving Clips',22,C.blueD,'font-weight="700"')}${mods.map(([g,l],i)=>glyph[g](58+i*95,66)+tc(58+i*95,90,l,11.5,C.ink)).join('')}</g>
+  const mods=[['camera','카메라'],['radar','레이더'],['ego','자차 상태'],['meta','메타데이터']];
+  const scen=['차로 변경','보행자/자전거','교차로','끼어들기','교통 혼잡','주차','안개 / 눈','야간'];
+  const tasks=['객체 탐지','주변 객체 궤적','자차 궤적','장면 설명','Physical CoT','질의응답 (QA)'];
+  return `<g class="re-stage" data-re-stage="1">${box(0,0,400,96,'#f6f9fc','#c9d6e2',12)}${tc(200,22,'NVIDIA PhysicalAI-AV',14,C.ink,'font-weight="700"')}${tc(200,48,'주행 클립 160,761개',22,C.blueD,'font-weight="700"')}${mods.map(([g,l],i)=>glyph[g](58+i*95,66)+tc(58+i*95,90,l,11.5,C.ink)).join('')}</g>
    ${arr(200,98,200,110,id)}
-   <g class="re-stage" data-re-stage="2">${box(0,112,400,148,'#f6f9fc','#c9d6e2',12)}${t(12,134,'① Long-tail Scenario Selection',14,C.ink,'font-weight="700"')}
-    ${[['VLM','Scene description'],['Human','1,000 seed clips'],['RAG','Scenario expansion']].map(([a,b],i)=>box(10+i*130,144,120,48,'#fff','#c9d6e2',7)+tc(70+i*130,164,a,13.5,C.ink,'font-weight="700"')+tc(70+i*130,182,b,10.5,C.muted)).join('')}${[0,1].map(i=>tc(135+i*130,172,'→',12,C.muted)).join('')}
-    ${scen.map((s,i)=>tc(52+(i%4)*99,214+Math.floor(i/4)*20,s,10.5,C.ink)).join('')}${tc(200,252,'Discover and expand diverse, challenging scenarios',10,C.muted)}</g>
+   <g class="re-stage" data-re-stage="2">${box(0,112,400,148,'#f6f9fc','#c9d6e2',12)}${t(12,134,'① 롱테일 시나리오 선별',14,C.ink,'font-weight="700"')}
+    ${[['VLM','장면 설명'],['사람','시드 클립 1,000개'],['RAG','시나리오 확장']].map(([a,b],i)=>box(10+i*130,144,120,48,'#fff','#c9d6e2',7)+tc(70+i*130,164,a,13.5,C.ink,'font-weight="700"')+tc(70+i*130,182,b,10.5,C.muted)).join('')}${[0,1].map(i=>tc(135+i*130,172,'→',12,C.muted)).join('')}
+    ${scen.map((s,i)=>tc(52+(i%4)*99,214+Math.floor(i/4)*20,s,10.5,C.ink)).join('')}${tc(200,252,'다양하고 어려운 시나리오를 찾아 확장',10,C.muted)}</g>
    ${arr(200,262,200,274,id)}
-   <g class="re-stage" data-re-stage="3">${box(0,276,400,134,'#f6f9fc','#c9d6e2',12)}${t(12,298,'② Multi-Task Data Generation',14,C.ink,'font-weight="700"')}${box(10,306,380,22,'#1f3348','none',6,0)}${tc(200,321,'Programmatic + LLM-assisted Generation',11.5,'#fff','font-weight="600"')}
+   <g class="re-stage" data-re-stage="3">${box(0,276,400,134,'#f6f9fc','#c9d6e2',12)}${t(12,298,'② 멀티태스크 데이터 생성',14,C.ink,'font-weight="700"')}${box(10,306,380,22,'#1f3348','none',6,0)}${tc(200,321,'프로그램 기반 + LLM 보조 생성',11.5,'#fff','font-weight="600"')}
     ${tasks.map((s,i)=>box(10+(i%3)*128,334+Math.floor(i/3)*36,124,32,'#fff','#c9d6e2',6)+tc(72+(i%3)*128,354+Math.floor(i/3)*36,s,10.5,C.ink,'font-weight="600"')).join('')}</g>
    ${arr(200,412,200,424,id)}
-   <g class="re-stage" data-re-stage="4">${box(0,426,400,72,'#f6f9fc','#c9d6e2',12)}${tc(200,444,'Multimodal Instruction–Response Pairs',11.5,C.muted)}${tc(200,468,'2,984,608',21,C.blueD,'font-weight="700"')}${tc(200,488,'Radar-aware SFT Dataset',12,C.ink,'font-weight="700"')}</g>`;
+   <g class="re-stage" data-re-stage="4">${box(0,426,400,72,'#f6f9fc','#c9d6e2',12)}${tc(200,444,'멀티모달 지시–응답 쌍',11.5,C.muted)}${tc(200,468,'2,984,608',21,C.blueD,'font-weight="700"')}${tc(200,488,'레이더 인식 SFT 데이터셋',12,C.ink,'font-weight="700"')}</g>`;
  }
 
  const head=(n,title)=>`${box(0,0,104,32,C.blueL,C.blue,16,1.4)}${tc(52,22,n,15,C.blueD,'font-weight="700"')}${t(118,24,title,24,C.ink,'font-weight="700"')}`;
  const panel=(step,html)=>`<g class="re-sub" data-re-sub="${step}">${html}</g>`;
  const video=(x,y,w,h,src,label)=>`<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="dp-video"><video src="${src}" muted loop playsinline preload="metadata" aria-label="${label}"></video></div></foreignObject>`;
 
- // Step 1-a: the dataset and its sensor videos.
+ // Step 1: the dataset and its sensor videos.
  function datasetView(){
-  const stats=[['306,151','clips × 20 s'],['~1,700 h','of driving'],['25 · 2,500+','countries · cities'],['160,761','clips with radar']];
-  return panel(2,`${head('Dataset','NVIDIA PhysicalAI-AV')}
-   <g class="re-a" ${d(.1)}>${video(0,50,368,207,'assets/nvidia-dataset/multi_camera.mp4','Multi-camera driving video')}${box(0,50,368,207,'none','#c9d6e2',8,1.2)}${glyph.camera(14,276)}${t(32,282,'Multi-camera',17,C.ink,'font-weight="700"')}${t(152,282,'7 cameras · 1080p · 30 fps',14,C.muted)}</g>
-   <g class="re-a" ${d(.35)}>${video(382,50,368,207,'assets/nvidia-dataset/multi_radar.mp4','Multi-radar point cloud video')}${box(382,50,368,207,'none','#c9d6e2',8,1.2)}${glyph.radar(398,276)}${t(416,282,'Multi-radar',17,C.ink,'font-weight="700"')}${t(522,282,'up to 10 radars · 3D points',14,C.muted)}</g>
+  const stats=[['306,151','클립 수 (각 20초)'],['약 1,700시간','주행 분량'],['25 · 2,500+','국가 · 도시 수'],['160,761','레이더 포함 클립']];
+  return panel(2,`${head('데이터셋','NVIDIA PhysicalAI-AV')}
+   <g class="re-a" ${d(.1)}>${video(0,50,368,207,'assets/nvidia-dataset/multi_camera.mp4','Multi-camera driving video')}${box(0,50,368,207,'none','#c9d6e2',8,1.2)}${glyph.camera(14,276)}${t(32,282,'멀티 카메라',17,C.ink,'font-weight="700"')}${t(152,282,'카메라 7대 · 1080p · 30 fps',14,C.muted)}</g>
+   <g class="re-a" ${d(.35)}>${video(382,50,368,207,'assets/nvidia-dataset/multi_radar.mp4','Multi-radar point cloud video')}${box(382,50,368,207,'none','#c9d6e2',8,1.2)}${glyph.radar(398,276)}${t(416,282,'멀티 레이더',17,C.ink,'font-weight="700"')}${t(522,282,'레이더 최대 10개 · 3D 포인트',14,C.muted)}</g>
    ${stats.map(([a,b],i)=>`<g class="re-drop" ${d(.8+i*.15)}>${box(i*190,306,178,74,C.blueL,C.blue,12,1.2)}${tc(89+i*190,338,a,22,C.blueD,'font-weight="700"')}${tc(89+i*190,364,b,14,C.ink)}</g>`).join('')}
-   <g class="re-a" ${d(1.5)}>${tc(W/2,414,'Large-scale real-world driving: multi-camera, LiDAR, radar, ego motion and rich metadata.',16,C.muted)}</g>
-   <g class="re-a" ${d(1.8)}>${box(70,430,W-140,52,C.goldL,'#d9a21e',12,1.4)}${tc(W/2,462,'RaPhy-AD uses the 160,761 radar-equipped clips.',18,C.ink,'font-weight="700"')}</g>`);
- }
-
- // Step 1-b: ego state and metadata, shown as illustrative JSON records.
- function egoMetaView(){
-  const K='#2f6fb3',S='#3f8f5a',N='#c06a1c',P='#6e7e8d';
-  const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const val=v=>typeof v==='string'?`<tspan fill="${S}">"${esc(v)}"</tspan>`:typeof v==='boolean'?`<tspan fill="${N}">${v}</tspan>`:`<tspan fill="${N}">${v}</tspan>`;
-  const line=(ind,k,v,comma=true)=>`${'  '.repeat(ind)}<tspan fill="${K}">"${k}"</tspan><tspan fill="${P}">: </tspan>${v}${comma?`<tspan fill="${P}">,</tspan>`:''}`;
-  const code=(x,title,g,rows,delay)=>{
-   const lines=['<tspan fill="'+P+'">{</tspan>',...rows,'<tspan fill="'+P+'">}</tspan>'];
-   return `<g class="re-a" ${d(delay)}>${box(x,50,365,346,'#f7f9fb','#c9d6e2',12,1.4)}${glyph[g](x+24,76)}${t(x+44,83,title,19,C.ink,'font-weight="700"')}<path d="M${x+14} 98H${x+351}" stroke="#dfe5eb"/></g>`+
-    lines.map((l,k)=>`<g class="re-row" ${d(delay+.2+k*.07)}><text x="${x+18}" y="${124+k*21.5}" font-size="13.2" xml:space="preserve" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="${C.ink}">${l}</text></g>`).join('');
-  };
-  const ego=[line(1,'clip_id',val('25cd4769-…')),line(1,'timestamp_us',val(1500000)),line(1,'position_m',`<tspan fill="${P}">[</tspan>${val(12.41)}<tspan fill="${P}">, </tspan>${val(-0.37)}<tspan fill="${P}">, </tspan>${val(0.02)}<tspan fill="${P}">]</tspan>`),line(1,'yaw_rad',val(0.031)),line(1,'pitch_rad',val(0.004)),line(1,'roll_rad',val(-0.002)),line(1,'speed_mps',val(4.9)),line(1,'yaw_rate_dps',val(-2.3)),line(1,'accel_mps2',val(-0.4)),line(1,'nav_text',val('Turn right at intersection'),false)];
-  const meta=[line(1,'clip_id',val('25cd4769-…')),line(1,'country',val('US')),line(1,'month',val(10)),line(1,'time_of_day',val('night')),line(1,'platform_class',val('hyperion_8.1')),line(1,'sensors','<tspan fill="'+P+'">{ </tspan>'+`<tspan fill="${K}">"cam"</tspan><tspan fill="${P}">: </tspan>${val(7)}<tspan fill="${P}">, </tspan><tspan fill="${K}">"radar"</tspan><tspan fill="${P}">: </tspan>${val(10)}<tspan fill="${P}"> }</tspan>`),line(1,'weather',val('fog')),line(1,'road_type',val('urban')),line(1,'traffic_density',val('medium'),false)];
-  return panel(3,`${head('Dataset','Ego state and metadata')}
-   ${code(0,'ego_state.json','ego',ego,.1)}${code(385,'metadata.json','meta',meta,.5)}
-   <g class="re-a" ${d(1.6)}>${tc(W/2,418,'Illustrative records; field names are simplified for the slide.',14,C.muted)}</g>
-   <g class="re-a" ${d(1.9)}>${box(60,432,W-120,50,C.goldL,'#d9a21e',12,1.4)}${tc(W/2,463,'Ego state and command feed the model; metadata guides clip selection.',16.5,C.ink,'font-weight="650"')}</g>`);
+   <g class="re-a" ${d(1.5)}>${tc(W/2,414,'대규모 실제 주행 데이터: 멀티 카메라, LiDAR, 레이더, 자차 움직임, 풍부한 메타데이터.',16,C.muted)}</g>
+   <g class="re-a" ${d(1.8)}>${box(70,430,W-140,52,C.goldL,'#d9a21e',12,1.4)}${tc(W/2,462,'RaPhy-AD는 레이더가 포함된 클립 160,761개를 사용함.',18,C.ink,'font-weight="700"')}</g>`);
  }
 
  /* Clear top-down scenario tiles (160 x 96). Ego = blue, key agent = orange. */
@@ -100,43 +81,43 @@
 
  // Step 2: long-tail scenario selection.
  function longTailView(id){
-  const steps=[['VLM','Scene description','vlm'],['Human','1,000 seed clips','person'],['RAG','Scenario expansion','search']];
-  const scen=[['Lane change','lane'],['Pedestrian / Cyclist','pedestrian'],['Intersection','intersection'],['Cut-in','cutin'],['Dense traffic','dense'],['Parking','parking'],['Fog / Snow','fog'],['Night','night']];
-  return panel(4,`${head('Step ①','Long-tail Scenario Selection')}
+  const steps=[['VLM','장면 설명','vlm'],['사람','시드 클립 1,000개','person'],['RAG','시나리오 확장','search']];
+  const scen=[['차로 변경','lane'],['보행자 / 자전거','pedestrian'],['교차로','intersection'],['끼어들기','cutin'],['교통 혼잡','dense'],['주차','parking'],['안개 / 눈','fog'],['야간','night']];
+  return panel(3,`${head('Step ①','롱테일 시나리오 선별')}
    ${steps.map(([a,b,ic],i)=>`<g class="re-drop" ${d(.15+i*.35)}>${box(i*258,54,234,124,'#fff','#c9d6e2',12,1.4)}${V.icon(id,ic,i*258+97,66,40,36)}${tc(i*258+117,134,a,21,C.ink,'font-weight="700"')}${tc(i*258+117,160,b,15,C.muted)}</g>`).join('')}
    ${[0,1].map(i=>`<g class="re-a" ${d(.4+i*.35)}>${arr(236+i*258,116,254+i*258,116,id)}</g>`).join('')}
    ${scen.map(([l,ty],i)=>{const x=(i%4)*190,y=206+Math.floor(i/4)*128;return `<g class="re-pop" ${d(1.2+i*.08)}>${scene(id,ty,x+10,y-8)}${tc(x+90,y+110,l,15,C.ink,'font-weight="600"')}</g>`;}).join('')}
-   <g class="re-a" ${d(2)}>${tc(W/2,486,'Discover and expand diverse, challenging driving scenarios.',17,C.blueD,'font-weight="700"')}</g>`);
+   <g class="re-a" ${d(2)}>${tc(W/2,486,'다양하고 어려운 주행 시나리오를 찾아내고 확장함.',17,C.blueD,'font-weight="700"')}</g>`);
  }
 
  // Step 3: multi-task data generation.
  function multiTaskView(id){
-  const tasks=[['Object Detection','detect','Objects with range, angle, velocity'],['Agent Trajectory','trajectory','Future motion of surrounding agents'],['Ego Trajectory','turn','Future ego waypoints'],['Scene Description','scene','Scene and interaction summary'],['Physical CoT','reason','Physically grounded reasoning chain'],['Question Answering','chat','Driving questions and answers']];
-  return panel(5,`${head('Step ②','Multi-Task Data Generation')}
-   <g class="re-a" ${d(.1)}>${box(0,52,150,96,'#fff','#c9d6e2',12,1.4)}${V.icon(id,'database',55,62,40,40)}${tc(75,124,'Clip + metadata',15,C.ink,'font-weight="650"')}</g>
+  const tasks=[['객체 탐지','detect','객체의 거리, 각도, 속도'],['주변 객체 궤적','trajectory','주변 객체의 미래 움직임'],['자차 궤적','turn','자차의 미래 경로점'],['장면 설명','scene','장면과 상호작용 요약'],['Physical CoT','reason','물리량에 근거한 추론 과정'],['질의응답 (QA)','chat','주행 관련 질문과 답변']];
+  return panel(4,`${head('Step ②','멀티태스크 데이터 생성')}
+   <g class="re-a" ${d(.1)}>${box(0,52,150,96,'#fff','#c9d6e2',12,1.4)}${V.icon(id,'database',55,62,40,40)}${tc(75,124,'클립 + 메타데이터',15,C.ink,'font-weight="650"')}</g>
    <g class="re-a" ${d(.35)}>${arr(154,100,196,100,id)}</g>
-   <g class="re-grow" ${d(.5)}>${box(200,70,550,60,'#1f3348','none',12,0)}${tc(475,107,'Programmatic + LLM-assisted Generation',20,'#fff','font-weight="700"')}</g>
+   <g class="re-grow" ${d(.5)}>${box(200,70,550,60,'#1f3348','none',12,0)}${tc(475,107,'프로그램 기반 + LLM 보조 생성',20,'#fff','font-weight="700"')}</g>
    ${tasks.map(([a,ic,b],i)=>{const x=(i%3)*254,y=170+Math.floor(i/3)*150;return `<g class="re-drop" ${d(1+i*.15)}>${box(x,y,240,134,'#fff','#c9d6e2',12,1.4)}${V.icon(id,ic,x+100,y+14,40,38)}${tc(x+120,y+80,a,18,C.ink,'font-weight="700"')}${tc(x+120,y+106,b,13.5,C.muted)}</g>`;}).join('')}`);
  }
 
  // Step 4: resulting radar-aware SFT dataset.
  function outputView(){
-  return panel(6,`${head('Output','Radar-aware SFT Dataset')}
-   <g class="re-a" ${d(.1)}>${tc(W/2,120,'Multimodal Instruction–Response Pairs',22,C.muted,'font-weight="600"')}</g>
+  return panel(5,`${head('결과','레이더 인식 SFT 데이터셋')}
+   <g class="re-a" ${d(.1)}>${tc(W/2,120,'멀티모달 지시–응답 쌍',22,C.muted,'font-weight="600"')}</g>
    <g class="re-pop" ${d(.3)}><text data-dp-count x="${W/2}" y="210" font-size="76" fill="${C.blueD}" font-weight="800" text-anchor="middle">2,984,608</text></g>
-   <g class="re-a" ${d(.9)}>${tc(W/2,262,'Radar-aware SFT Dataset',26,C.ink,'font-weight="700"')}</g>
-   <g class="re-a" ${d(1.3)}>${[['160,761','radar-equipped clips'],['6','task types'],['1,210','held-out test clips']].map(([a,b],i)=>`${box(30+i*240,300,210,92,C.blueL,C.blue,12,1.2)}${tc(135+i*240,340,a,26,C.blueD,'font-weight="700"')}${tc(135+i*240,370,b,15,C.ink)}`).join('')}</g>
-   <g class="re-a" ${d(1.7)}>${tc(W/2,440,'Test clips are reserved separately and never used for training.',17,C.muted)}</g>`);
+   <g class="re-a" ${d(.9)}>${tc(W/2,262,'레이더 인식 SFT 데이터셋',26,C.ink,'font-weight="700"')}</g>
+   <g class="re-a" ${d(1.3)}>${[['160,761','레이더 포함 클립'],['6','태스크 종류'],['1,210','별도 테스트 클립']].map(([a,b],i)=>`${box(30+i*240,300,210,92,C.blueL,C.blue,12,1.2)}${tc(135+i*240,340,a,26,C.blueD,'font-weight="700"')}${tc(135+i*240,370,b,15,C.ink)}`).join('')}</g>
+   <g class="re-a" ${d(1.7)}>${tc(W/2,440,'테스트 클립은 따로 분리해 두고 학습에는 전혀 사용하지 않음.',17,C.muted)}</g>`);
  }
 
- const steps=['Title only','Training data pipeline','Dataset · NVIDIA PhysicalAI-AV','Dataset · ego state and metadata','① Long-tail scenario selection','② Multi-task data generation','Output · radar-aware SFT dataset'];
- const stageOf=[0,0,1,1,2,3,4];
+ const steps=['Title only','Training data pipeline','Dataset · NVIDIA PhysicalAI-AV','① Long-tail scenario selection','② Multi-task data generation','Output · radar-aware SFT dataset'];
+ const stageOf=[0,0,1,2,3,4];
  function render(s,edit){
   const id='dp-'+s.id.replace(/[^a-z0-9-]/gi,'');
   return `<div class="alignment-heading re-heading">${edit('title',s.title,'h1','alignment-title')}</div><div class="re-viewport alignment-viewport"><svg class="re-svg" viewBox="0 0 1200 500" role="group" aria-label="Training data generation pipeline: NVIDIA PhysicalAI-AV clips, long-tail scenario selection, multi-task data generation and a radar-aware SFT dataset" xmlns="http://www.w3.org/2000/svg">
    ${V.definitions(id)}<defs><marker id="${id}-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${C.line}"/></marker><marker id="${id}-sb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f6fb3"/></marker><marker id="${id}-sk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#de8a2a"/></marker></defs>
    <g class="re-left">${pipeline(id)}</g><g class="re-divider"><path d="M425 10V490" stroke="#dfe5eb" stroke-width="1.5"/></g>
-   <g class="re-right" transform="translate(${X0} 0)">${datasetView()}${egoMetaView()}${longTailView(id)}${multiTaskView(id)}${outputView()}</g></svg></div>
+   <g class="re-right" transform="translate(${X0} 0)">${datasetView()}${longTailView(id)}${multiTaskView(id)}${outputView()}</g></svg></div>
    <div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Reveal next</button></div>`;
  }
  function countUp(el){const n=el.querySelector('[data-dp-count]');if(!n)return;const end=2984608,t0=performance.now();cancelAnimationFrame(el._dpRaf);const tick=now=>{const p=Math.min(1,(now-t0-300)/1400);const v=p<=0?0:Math.round(end*(1-Math.pow(1-p,3)));n.textContent=v.toLocaleString('en-US');if(p<1)el._dpRaf=requestAnimationFrame(tick);};el._dpRaf=requestAnimationFrame(tick);}
@@ -146,7 +127,7 @@
   el.querySelectorAll('[data-re-sub]').forEach(g=>{const on=Number(g.dataset.reSub)===n;if(on&&!g.classList.contains('on'))void g.getBoundingClientRect();g.classList.toggle('on',on);
    g.querySelectorAll('video').forEach(v=>{if(on&&!editing){v.currentTime=0;v.play().catch(()=>{});}else v.pause();});});
   el.querySelectorAll('[data-re-stage]').forEach(g=>g.classList.toggle('active',Number(g.dataset.reStage)===stageOf[n]));
-  if(n===6&&prev!=='6'&&!editing)countUp(el);
+  if(n===5&&prev!=='5'&&!editing)countUp(el);
   const st=el.querySelector('.scene-state');if(st)st.textContent=`${step+1} / ${steps.length} · ${steps[n]}`;
   const next=el.querySelector('[data-scene-next]');if(next){next.disabled=editing;next.textContent=step===last?'Next slide':'Reveal next';}
  }

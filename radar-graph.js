@@ -80,7 +80,7 @@
 
  /* ---------- Right bottom-right: JSON per stage ---------- */
  const J=[
-  ['Stage 1 — Initial Graph with Radar','The cube is not visible, but the radar return is strong only at Cup 3.',`{
+  ['1단계 — 레이더를 더한 초기 그래프','큐브는 보이지 않지만 레이더 반사는 컵 3에서만 강함.',`{
   "goal": ["locate", "cube_1"],
   "video": "cube_not_visible",
   "radar": {"cup_1": 0.12, "cup_2": 0.10, "cup_3": 0.86},
@@ -91,7 +91,7 @@
   ],
   "next_action": {"type": "move_aside", "target": "cup_3"}
 }`],
-  ['Stage 2 — Move Cup 3 Aside','The cube is under Cup 3, as the radar indicated.',`{
+  ['2단계 — 컵 3 치우기','레이더가 알려준 대로 큐브는 컵 3 아래에 있음.',`{
   "action_done": ["move_aside", "cup_3", "black_zone"],
   "video": "cube_visible",  "radar": "peak_at_cube",
   "graph_edit": {
@@ -101,7 +101,7 @@
   },
   "next_action": {"type": "report", "target": "cube_1"}
 }`],
-  ['Stage 3 — Final Graph','With radar, one inspection was enough (vision only: three).',`{
+  ['3단계 — 최종 그래프','레이더가 있으면 한 번 확인으로 충분(비전만: 세 번).',`{
   "final_graph": {
     "nodes": ["cube_1", "cup_3", "table"],
     "edges": [["cube_1", "was_under", "cup_3"],
