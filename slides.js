@@ -543,3 +543,6 @@ window.POSTDOC_SLIDES.find(s=>s.id==='vla-why-radar').title='로보틱스에서 
 
 /* Appendix, last page: page 26 of the during-postdoc deck. */
 (()=>{const L=window.POSTDOC_SLIDES;if(!L.some(s=>s.id==='raphy-reward-details'))L.push(Object.assign(JSON.parse(JSON.stringify(window.POSTDOC_REVISION_105_SLIDES.find(s=>s.id==='raphy-reward-details'))),{chapter:'Appendix',title:'보상은 어떻게 계산할까?'}));window.IRSLAB_DECK_IDS=L.map(s=>s.id);})();
+
+/* Pages 62 and 64: "beyond vision" now introduces RaPhy-AD, so the sensor page drops it. */
+(()=>{const s=id=>window.POSTDOC_SLIDES.find(x=>x.id===id),r=s('research-two');r.title='비전을 넘어: 레이더로 물리적 근거를 더하다';if(!r.subtitle.startsWith('RaPhy-AD'))r.subtitle='RaPhy-AD: '+r.subtitle;s('raphy-motivation').title='명시적 물리 근거를 주는 센서';})();
