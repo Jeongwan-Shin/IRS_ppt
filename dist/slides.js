@@ -539,3 +539,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-two-stage'),{context:'
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-motivation'),{context:'기하 정보는 명시적, 움직임은 추정에 의존',gap:'기하 정보와 상대 운동 모두 명시적으로 측정'});
 
 window.POSTDOC_SLIDES.find(s=>s.id==='vla-why-radar').title='로보틱스에서 왜 멀티센서가 필요한가?';
+
+
+/* Appendix, last page: page 26 of the during-postdoc deck. */
+(()=>{const L=window.POSTDOC_SLIDES;if(!L.some(s=>s.id==='raphy-reward-details'))L.push(Object.assign(JSON.parse(JSON.stringify(window.POSTDOC_REVISION_105_SLIDES.find(s=>s.id==='raphy-reward-details'))),{chapter:'Appendix',title:'보상은 어떻게 계산할까?'}));window.IRSLAB_DECK_IDS=L.map(s=>s.id);})();
