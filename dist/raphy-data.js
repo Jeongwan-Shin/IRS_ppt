@@ -10,11 +10,16 @@ window.RAPHY_DATA={
   {name:'RaPhy · SFT + GRPO',lines:['SFT + GRPO','Ours'],sensor:'1 camera + radar',color:'#19518b',l2:[.072,.126,.236,.144],collision:[0,0,.042,.014],reason:2}
  ],
  zero:[
+  {name:'ST-P3',color:'#9baab7',l2:[1.330,2.110,2.900,2.110],collision:[.230,.620,1.270,.710]},
+  {name:'UniAD',color:'#9baab7',l2:[.450,.700,1.040,.730],collision:[.620,.580,.630,.610]},
+  {name:'OccNet',color:'#9baab7',l2:[1.290,2.130,2.990,2.140],collision:[.210,.590,1.370,.720]},
+  {name:'VAD',color:'#9baab7',l2:[.410,.700,1.050,.720],collision:[.070,.170,.410,.220]},
+  {name:'SparseDrive',color:'#9baab7',l2:[.290,.580,.960,.610],collision:[.010,.050,.180,.080]},
   {name:'DiffusionDrive',lines:['DiffusionDrive'],color:'#9baab7',l2:[.270,.540,.900,.570],collision:[.030,.050,.160,.080]},
   {name:'SimWAM',lines:['SimWAM'],color:'#9baab7',l2:[.290,.820,1.770,.960],collision:[0,.030,.110,.050]},
-  {name:'RaPhy · SFT without rationale',lines:['SFT','No rationale'],color:'#a8bed1',l2:[.188,.458,.841,.496],collision:[.010,.064,.209,.071]},
-  {name:'RaPhy · SFT with rationale',lines:['SFT','With rationale'],color:'#79a478',l2:[.160,.401,.771,.443],collision:[.020,.044,.144,.069]},
-  {name:'RaPhy · SFT + GRPO',lines:['SFT + GRPO','Ours'],color:'#19518b',l2:[.157,.385,.722,.422],collision:[.010,.039,.166,.072]}
+  {name:'RaPhy · SFT without rationale',label:'SFT (w/o Rat.)',ours:true,lines:['SFT','No rationale'],color:'#a8bed1',l2:[.188,.458,.841,.496],collision:[.010,.064,.209,.071]},
+  {name:'RaPhy · SFT with rationale',label:'SFT (w/ Rat.)',ours:true,lines:['SFT','With rationale'],color:'#79a478',l2:[.160,.401,.771,.443],collision:[.020,.044,.144,.069]},
+  {name:'RaPhy · SFT + GRPO',label:'SFT + GRPO',ours:true,lines:['SFT + GRPO','Ours'],color:'#19518b',l2:[.157,.385,.722,.422],collision:[.010,.039,.166,.072]}
  ],
  radar:{
   'SFT without rationale':{zero:[.118,.358,.768,.415],random:[.099,.289,.611,.333],original:[.093,.263,.544,.300]},

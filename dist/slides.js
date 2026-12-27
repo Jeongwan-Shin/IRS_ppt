@@ -537,3 +537,5 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-two-stage'),{context:'
 
 /* Korean takeaways for the LiDAR / radar evidence page. */
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-motivation'),{context:'기하 정보는 명시적, 움직임은 추정에 의존',gap:'기하 정보와 상대 운동 모두 명시적으로 측정'});
+
+window.POSTDOC_SLIDES.find(s=>s.id==='vla-why-radar').title='로보틱스에서 왜 멀티센서가 필요한가?';

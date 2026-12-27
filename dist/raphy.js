@@ -68,7 +68,7 @@
  const resultState=new WeakMap();
  function resultMode(s,model){
   if(s.sceneKey==='main-results')return {rows:D.main,max:model.metric==='l2'?.8:.25,field:'body',source:'표 2 · PhysicalAI-AV로 학습한 모델 · 방법마다 센서 구성이 다름.'};
-  if(model.view==='zero')return {rows:D.zero,max:model.metric==='l2'?1.8:.25,field:'context',source:'표 3 · 추가 학습 없이 nuScenes로 전이한 RaPhy-AD · 보고된 비교 모델 중 일부.'};
+  if(model.view==='zero')return {rows:D.zero,max:model.metric==='l2'?1.8:.25,field:'context',source:'표 3 · 추가 학습 없이 nuScenes로 전이한 RaPhy-AD · 보고된 비교 모델 전체.'};
   if(model.view==='radar'){const v=D.radar[model.radarStage];return {rows:[['Original radar','original',blue],['Zero radar','zero',green],['Mismatched radar','random',purple]].map(([name,key,color])=>({name,lines:name==='Mismatched radar'?['Mismatched','radar']:[name],color,l2:v[key]})),max:.9,field:'gap',source:`Table 5 · ${model.radarStage} · Mismatched radar is taken from other clips.`};}
   if(model.view==='scenarios')return {rows:D.scenarios.flatMap((r,g)=>[{name:`${r.name} · Alpamayo 1.5`,lines:r.name==='Pedestrian / cyclist'?['Pedestrian','/ cyclist']:r.name==='Start after stop'?['Start after','stop']:[r.name],color:'#9baab7',l2:r.base,group:g},{name:`${r.name} · RaPhy-AD`,color:blue,l2:r.ours,group:g}]),max:.85,field:'idea',paired:true,source:'Table 4 · Gray: Alpamayo 1.5 · Blue: RaPhy-AD (SFT + GRPO) · All nine scenarios.'};
   return {rows:D.components[model.component].map((r,i)=>({...r,color:i===3?blue:'#9baab7'})),max:3,field:'visionContext',source:`Table 6 · ${model.component} · Controlled 100-step training budget; compare within this experiment.`};
@@ -90,10 +90,15 @@
   const bars=rows.map((r,i)=>{const x=x0+56+slot*(i+.5),v=get(r),bh=Math.max(0,sc(v));return `<rect x="${x-bw/2}" y="${y0+h-bh}" width="${bw}" height="${bh}" rx="3" fill="${r.color}"/>${tx(x,y0+h-bh-7,v.toFixed(dec),14,`text-anchor="middle" font-weight="650" fill="${r.color}"`)}${(r.lines||[r.name]).map((t,j)=>center(x,y0+h+21+j*16,esc(t),13.5)).join('')}`;}).join('');
   return tx(x0,y0-18,title,17,`font-weight="700" fill="${blue}"`)+grid+bars;
  }
+ // Table 3 as horizontal bars, in table order; the best value of the column is bold, as in the paper.
+ function rowPanel(x0,w,rows,get,title){
+  const lx=x0+122,bw=w-180,max=Math.max(...rows.map(get)),best=Math.min(...rows.map(get)),k=rows.findIndex(r=>r.ours);
+  return tx(x0,34,title,17,`font-weight="700" fill="${blue}"`)+rows.map((r,i)=>{const y=52+i*28.5+(r.ours?12:0),v=get(r),b=v===best;return `${tx(lx-10,y+15.5,esc(r.label||r.name),14,`text-anchor="end" font-weight="${r.ours?700:400}"`)}<rect x="${lx}" y="${y}" width="${Math.max(1.5,v/max*bw)}" height="21" rx="3" fill="${r.color}"/>${tx(lx+Math.max(1.5,v/max*bw)+7,y+15.5,v.toFixed(3),14,`font-weight="${b?800:400}"`)}`;}).join('')+`<path d="M${x0} ${52+k*28.5+2.5}H${x0+w}" stroke="#b9c6d2" stroke-dasharray="4 4"/>`;
+ }
  function robustChart(m,id){
   const H=['1초','2초','3초','평균'][m.horizon],hz=m.horizon;
   if(m.view==='zero'){const rows=D.zero,l2=r=>r.l2[hz],co=r=>r.collision[hz];
-   return svg(id,barPanel(20,52,510,230,rows,l2,niceMax(Math.max(...rows.map(l2))),`L2 오차 (m) · ${H} · 낮을수록 좋음`)+barPanel(570,52,510,230,rows,co,niceMax(Math.max(...rows.map(co))),`충돌률 (%) · ${H} · 낮을수록 좋음`)+`<line x1="550" x2="550" y1="30" y2="320" stroke="#dfe5eb"/>`,1100,340,'Zero-shot nuScenes: L2 error and collision rate side by side');}
+   return svg(id,rowPanel(20,510,rows,l2,`L2 오차 (m) · ${H} · 낮을수록 좋음`)+rowPanel(570,510,rows,co,`충돌률 (%) · ${H} · 낮을수록 좋음`)+`<line x1="550" x2="550" y1="20" y2="346" stroke="#dfe5eb"/>`,1100,352,'Zero-shot nuScenes, Table 3: L2 error and collision rate for all ten methods');}
   if(m.view==='radar'){const models=Object.keys(D.radar),conds=[['original','Original radar',blue],['zero','Zero radar',green],['random','Mismatched radar',purple]];
    const vals=models.flatMap(k=>conds.map(([c])=>D.radar[k][c][hz])),max=niceMax(Math.max(...vals)),x0=70,y0=60,w=1010,h=240,gw=(w-40)/3,bw=70;
    let out=tx(60,26,`L2 오차 (m) · ${H} · 낮을수록 좋음`,17,`font-weight="700" fill="${blue}"`)+conds.map(([c,l,col],i)=>`<rect x="${640+i*150}" y="14" width="14" height="14" rx="3" fill="${col}"/>`+tx(660+i*150,26,l,13.5,'fill="#46657c"')).join('');
